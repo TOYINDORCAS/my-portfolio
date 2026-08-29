@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}About — {{ profile.name if profile else "Toyin Dorcas Aluko" }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">about me</p>
+    <h1 class="section-title mb-4">A bit about my journey</h1>
+
+    <div class="row">
+      <div class="col-lg-8">
+        {% if profile and profile.about %}
+          {% for paragraph in profile.about %}
+          <p class="lead-text mb-3">{{ paragraph }}</p>
+          {% endfor %}
+        {% else %}
+          <p class="lead-text mb-3">
+            I am a Certified Artificial Intelligence and Machine Learning professional with a strong passion for developing intelligent, data-driven solutions that address real-world challenges. My expertise spans machine learning, data analysis, Python programming, and modern web development using FastAPI.
+          </p>
+          <p class="lead-text mb-3">
+            I enjoy designing and building AI-powered applications that improve efficiency, automate tasks, and deliver meaningful insights from data. My goal is to create innovative, scalable, and user-friendly solutions that have a positive impact on businesses and society.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

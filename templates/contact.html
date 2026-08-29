@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contact — {{ profile.name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container text-center">
+    <p class="eyebrow">contact</p>
+    <h1 class="section-title mb-3">Let's talk</h1>
+    <p class="lead-text mb-4">Open to internships, collaborations, and interesting problems.</p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <!-- Direct Email Link -->
+      <a href="mailto:togunjeminiyi@gmail.com" class="btn btn-accent btn-lg">Email me</a>
+
+      <!-- GitHub Link -->
+      <a href="{{ profile.github if profile and profile.github else 'https://github.com/TOYINDORCAS' }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-lg">GitHub</a>
+      <a href="{{ profile.linkedin if profile and profile.linkedin else 'https://linkedin.com/in/TOYIN-DORCAS' }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-lg">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

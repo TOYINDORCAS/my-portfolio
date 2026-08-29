@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Home — {{ profile.name if profile else "Toyin Dorcas Aluko" }}{% endblock %}
+
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9">
+        
+        <!-- Main Header -->
+        <h1 class="hero-title mb-3">
+          Hi! Welcome to my portfolio
+        </h1>
+        
+        <!-- Introductory Summary -->
+        <p class="hero-intro mb-4">
+          {% if profile and profile.intro %}
+            {{ profile.intro }}
+          {% else %}
+            I build intelligent applications, analyze data, and develop modern web solutions using Python, FastAPI, and Machine Learning. I am passionate about transforming ideas into practical AI-powered systems that solve real-world problems.
+          {% endif %}
+        </p>
+
+        <!-- Role Badges -->
+        {% if profile and profile.roles %}
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          {% for role in profile.roles %}
+          <span class="skill-tag">{{ role }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex gap-3">
+          <a href="/projects" class="btn btn-accent">View Projects</a>
+          <a href="/contact" class="btn btn-outline-accent">Contact Me</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Skills — {{ profile.name if profile else "Toyin Dorcas Aluko" }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">skills</p>
+    <h1 class="section-title mb-4">What I work with</h1>
+    
+    <div class="skills-grid">
+      {% if skills %}
+        {% for category, items in skills.items() %}
+        <div class="skill-card">
+          <h3 class="skill-category">{{ category }}</h3>
+          <div class="d-flex flex-wrap gap-2">
+            {% if items is sequence and items is not string %}
+              {% for item in items %}
+                <span class="skill-tag">{{ item }}</span>
+              {% endfor %}
+            {% else %}
+              <span class="skill-tag">{{ items }}</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="lead-text">No skills data currently configured.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
